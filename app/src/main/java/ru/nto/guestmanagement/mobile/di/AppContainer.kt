@@ -48,6 +48,7 @@ class AppContainer(
         }
     }
 
+
     val session: SessionStorage = SessionStorage(dataStore)
 
     companion object {
