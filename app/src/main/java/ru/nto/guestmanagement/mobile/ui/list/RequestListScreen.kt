@@ -301,7 +301,7 @@ private class RequestListViewModel(
 
         refreshGate.launch(
             scope = viewModelScope,
-            body = {
+            block = {
                 errorMessage = null
                 isOffline = false
                 try {

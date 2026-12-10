@@ -23,12 +23,12 @@ import kotlinx.coroutines.launch
 class RefreshGate {
     private var job: Job? = null
 
-    fun launch(scope: CoroutineScope, body: suspend () -> Unit): Job? {
+    fun launch(scope: CoroutineScope, block: suspend () -> Unit): Job? {
         if (job?.isActive == true) {
             return null
         }
         val newJob = scope.launch(start = CoroutineStart.LAZY) {
-            body()
+            block()
         }
         job = newJob
         newJob.start()
